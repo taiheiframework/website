@@ -63,7 +63,7 @@
 <section class="section section-paper" id="step-1">
   <div class="wrap">
     <h2>Step 1: coordinates and imports</h2>
-    <p>Change the dependency to <code>dev.taihei::taihei-tsuji:5.0.0</code>, then replace the package in every Scala file:</p>
+    <p>Change the dependency to <code>dev.taihei::taihei-tsuji:5.0.2</code>, then replace the package in every Scala file:</p>
 <pre><code># every import of dev.taihei.i18n becomes dev.taihei.tsuji
 grep -rlZ 'dev\.taihei\.i18n' --include='*.scala' . | xargs -0 perl -pi -e 's/dev\.taihei\.i18n/dev.taihei.tsuji/g'</code></pre>
     <p>Where 4.x messages are built, import the legacy <code>Message</code> explicitly. An explicit import wins over the wildcard's new <code>Message</code>. A 4.x file:</p>

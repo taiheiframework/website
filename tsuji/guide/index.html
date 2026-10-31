@@ -357,11 +357,11 @@ Some(nl) Some(shop.basket): missing in a required language</code></pre>
 <pre><code>ExportCatalogues --out &lt;dir&gt; [--scan &lt;package&gt;]... [--family &lt;object&gt;]...</code></pre>
     <p><code>--scan</code> finds every family object in a package; <code>--family</code> names one. Templates that fail their checks are left out and printed, and make the exit status 1; a usage error exits with 2. It runs on the JVM, in a module whose classpath holds the families: for a cross-built application, the JVM side of its shared code. A family defined only in Scala.js code cannot be exported.</p>
 <pre><code>// Mill: the tools on the run classpath of the module that holds the families
-def runMvnDeps = Seq(mvn"dev.taihei::taihei-tsuji-tools:5.0.0")
+def runMvnDeps = Seq(mvn"dev.taihei::taihei-tsuji-tools:5.0.2")
 // ./mill app.runMain dev.taihei.tsuji.tools.ExportCatalogues --out out/tsuji --scan com.example --scan dev.taihei.tsuji
 
 // sbt: run it forked, so that its classpath is the application's
-libraryDependencies += "dev.taihei" %% "taihei-tsuji-tools" % "5.0.0"
+libraryDependencies += "dev.taihei" %% "taihei-tsuji-tools" % "5.0.2"
 Compile / run / fork := true
 // sbt "runMain dev.taihei.tsuji.tools.ExportCatalogues --out target/tsuji --scan com.example --scan dev.taihei.tsuji"</code></pre>
     <p>Run against the <code>Shop</code> family of <a href="/tsuji/#getting-started">Getting started</a>, in a package <code>com.example.shop</code> and with an inline French translation of <code>welcome</code>:</p>

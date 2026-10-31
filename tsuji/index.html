@@ -35,7 +35,7 @@
     <h1>Tsuji <span lang="ja">通詞</span></h1>
     <p class="lead">Taihei Tsuji is a type-safe internationalization library for Scala 3, on the JVM and Scala.js. You define the messages your application shows as typed message families, the compiler checks every template and its arguments, and translations come from per-language catalogues. Templates are ICU MessageFormat 2.0, and numbers, dates and plurals are formatted for the reader's language.</p>
     <p>It is for Scala 3 applications and libraries that show text to people in more than one language: a server that answers in the language of its client, a browser application built with Scala.js, or a library that ships its own translated messages. It solves the usual problem of messages kept as strings: an argument name with a typo, a date formatted as a number or a missing translation shows up only when a user sees it. With Tsuji the first two do not compile, a test finds the third, and showing a message never throws.</p>
-    <p><code>dev.taihei::taihei-tsuji</code> · <a class="status" href="https://central.sonatype.com/artifact/dev.taihei/taihei-tsuji_3">5.0.0 on Maven Central</a> · Scala 3.9 or later · Apache License 2.0</p>
+    <p><code>dev.taihei::taihei-tsuji</code> · <a class="status" href="https://central.sonatype.com/artifact/dev.taihei/taihei-tsuji_3">5.0.2 on Maven Central</a> · Scala 3.9 or later · Apache License 2.0</p>
     <nav class="subnav" aria-label="Tsuji">
       <ul>
         <li><a href="/tsuji/" aria-current="page">Overview</a></li>
@@ -92,26 +92,27 @@ shipped.localize(Language("de"))   // 3 items shipped on 23. Oktober 2026</code>
 <section class="section section-paper" id="install">
   <div class="wrap">
     <h2>Install</h2>
-    <p>Taihei Tsuji needs Scala 3.9 or later, and on the JVM Java 21 or later: 5.0.0 uses a JDK method from Java 19, and on Java 17 formatting a number or a date for Dutch (<code>nl</code>) fails. It is published for the JVM (<code>taihei-tsuji_3</code>) and for Scala.js (<code>taihei-tsuji_sjs1_3</code>); the two have the same API.</p>
+    <p>Taihei Tsuji needs Scala 3.9 or later, and on the JVM Java 17 or later (since 5.0.1). It is published for the JVM (<code>taihei-tsuji_3</code>) and for Scala.js (<code>taihei-tsuji_sjs1_3</code>); the two have the same API.</p>
+    <p>5.0.2 is a security release. If you use 5.0.0 or 5.0.1, upgrade: see the <a href="https://github.com/taiheiframework/tsuji/security/advisories/GHSA-pjj4-5gjj-j2p8">security advisory</a>.</p>
 <pre><code>// Mill
-mvn"dev.taihei::taihei-tsuji:5.0.0"          // JVM
-mvn"dev.taihei::taihei-tsuji::5.0.0"         // Scala.js
+mvn"dev.taihei::taihei-tsuji:5.0.2"          // JVM
+mvn"dev.taihei::taihei-tsuji::5.0.2"         // Scala.js
 
 // sbt
-libraryDependencies += "dev.taihei" %% "taihei-tsuji" % "5.0.0"    // JVM
-libraryDependencies += "dev.taihei" %%% "taihei-tsuji" % "5.0.0"   // Scala.js, and cross-built projects
+libraryDependencies += "dev.taihei" %% "taihei-tsuji" % "5.0.2"    // JVM
+libraryDependencies += "dev.taihei" %%% "taihei-tsuji" % "5.0.2"   // Scala.js, and cross-built projects
 
 // scala-cli
-//&gt; using dep dev.taihei::taihei-tsuji:5.0.0                        // JVM
-//&gt; using dep dev.taihei::taihei-tsuji::5.0.0                       // with //&gt; using platform scala-js</code></pre>
+//&gt; using dep dev.taihei::taihei-tsuji:5.0.2                        // JVM
+//&gt; using dep dev.taihei::taihei-tsuji::5.0.2                       // with //&gt; using platform scala-js</code></pre>
     <p>On the JVM, numbers and dates are formatted through <code>java.text</code> and <code>java.time</code>; on Scala.js through the browser's <code>Intl</code> API, with <code>java.time</code> from scala-java-time. The library depends on zio-json for its JSON codecs, and on nothing for the user interface or for effects.</p>
     <h3>The tools module</h3>
     <p><code>taihei-tsuji-tools</code>, for the JVM only, holds one program, <code>ExportCatalogues</code>. It finds the message families on your application's classpath and writes one catalogue file per language: the source language for translators, and the other languages for a browser application to load. It is an ordinary program you run, not a build plugin, so it belongs on a run classpath, not in your application:</p>
 <pre><code>// Mill
-def runMvnDeps = Seq(mvn"dev.taihei::taihei-tsuji-tools:5.0.0")
+def runMvnDeps = Seq(mvn"dev.taihei::taihei-tsuji-tools:5.0.2")
 
 // sbt
-libraryDependencies += "dev.taihei" %% "taihei-tsuji-tools" % "5.0.0"</code></pre>
+libraryDependencies += "dev.taihei" %% "taihei-tsuji-tools" % "5.0.2"</code></pre>
     <p>See <a href="/tsuji/guide/#export">Exporting catalogues</a> in the guide for how to run it.</p>
   </div>
 </section>
@@ -123,7 +124,7 @@ libraryDependencies += "dev.taihei" %% "taihei-tsuji-tools" % "5.0.0"</code></pr
     <h3>1. Define a message family</h3>
 <pre><code>//&gt; using scala 3.9.0
 //&gt; using jvm 21
-//&gt; using dep dev.taihei::taihei-tsuji:5.0.0
+//&gt; using dep dev.taihei::taihei-tsuji:5.0.2
 //&gt; using resourceDir resources
 
 import dev.taihei.tsuji.*
