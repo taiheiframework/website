@@ -456,6 +456,7 @@ shown.map(_.localize(Dutch)).mkString(" / ")             // Hallo Ada / Opgeslag
       <li>A catalogue is at most 4M characters (a classpath file at most 16 MB, UTF-8 only), 100000 messages and 16 levels of JSON nesting; a template in it at most 64K characters. Entries past the template bound are left out and listed as problems.</li>
       <li>A catalogue in which more than 16 keys share one hash code is refused. Real keys almost never share one, and a map of keys that do costs time out of proportion to its size. The same bound applies to the names in one object of the kept arguments of a message with an unknown key.</li>
       <li>Messages nest at most 8 deep, a list argument holds at most 10000 elements, and the kept arguments of a message with an unknown key are at most 16 levels and 100000 values.</li>
+      <li>JSON in a message or a text is at most 64 levels of arrays and objects deep. A number in a message, a text or a catalogue is at most 1100 characters long, with an exponent of at most 9 digits, leading zeros not counted. A <code>Json</code> tree you build and decode with <code>.as</code> is held to the same depth.</li>
       <li>A 4.x message brings at most 1000 templates and 1000 arguments, none of them longer than 64K characters.</li>
       <li>One template formats to at most a million characters, and one message with its nested messages, list elements and fallbacks to at most four million; past that it shows its own template.</li>
       <li>On the JVM a registry remembers the latest 4096 languages without a file; narrow a language from a request to the ones you support.</li>
@@ -465,7 +466,7 @@ shown.map(_.localize(Dutch)).mkString(" / ")             // Hallo Ada / Opgeslag
 
 Catalogue.parse(colliding)   // Left(de: more than 16 keys of a catalogue share a hash code)
 Catalogue.parse(tooLong)     // Left(a catalogue is at most 4194304 characters)</code></pre>
-    <p>taihei-i18n 4.0.1 and earlier had no such bounds for <code>Message</code> JSON; see <a href="https://github.com/taiheiframework/tsuji/security/advisories/GHSA-6h29-v54g-8337">advisory GHSA-6h29-v54g-8337</a>. Report a security issue to <a href="mailto:security@taihei.dev">security@taihei.dev</a>, as the <a href="https://github.com/taiheiframework/.github/blob/main/SECURITY.md">security policy</a> describes.</p>
+    <p>taihei-i18n 4.0.1 and earlier had no such bounds for <code>Message</code> JSON; see <a href="https://github.com/taiheiframework/tsuji/security/advisories/GHSA-6h29-v54g-8337">advisory GHSA-6h29-v54g-8337</a>. Taihei Tsuji 5.0.0 and 5.0.1 did not have the bounds on depth and numbers; see <a href="https://github.com/taiheiframework/tsuji/security/advisories/GHSA-pjj4-5gjj-j2p8">advisory GHSA-pjj4-5gjj-j2p8</a>. Report a security issue to <a href="mailto:security@taihei.dev">security@taihei.dev</a>, as the <a href="https://github.com/taiheiframework/.github/blob/main/SECURITY.md">security policy</a> describes.</p>
   </div>
 </section>
 
