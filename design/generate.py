@@ -1,7 +1,7 @@
 """Draws the Taihei Framework crest: three interlocking circles and a teal dot inside an open,
-brushed enso.
+brushed ensō.
 
-The enso is computed, not traced: a centreline that drifts slightly outwards, a width profile
+The ensō is computed, not traced: a centreline that drifts slightly outwards, a width profile
 (an oblique landing with dry streaks, a full belly, a long release) and a dry tail of bristle
 bands that open up and run out one by one. Seeded noise keeps the edges alive and the output
 reproducible.
@@ -67,18 +67,18 @@ def enso(p):
         # the brush tip lands first on the outer side and presses down within a few degrees
         if not sharp:
             return 1.0, 0.0
-        f = p.get("tip_min", 0.3) + (1 - p.get("tip_min", 0.3)) * smooth((t + tip_len) / (tip_len + p.get("press", 0.05)))
-        return f, (1 - f) * p.get("tip_bias", 0.75)
+        frac = p.get("tip_min", 0.3) + (1 - p.get("tip_min", 0.3)) * smooth((t + tip_len) / (tip_len + p.get("press", 0.05)))
+        return frac, (1 - frac) * p.get("tip_bias", 0.75)
 
     def pt(t, side, at=None):
         th, r = centre(t)
-        f, shift = tip(t)
+        frac, shift = tip(t)
         w = width(max(t, 0))
         rough = edge(t) if side > 0 else edge2(t)
         calm = 1 - smooth((t - (split - 0.12)) / 0.1)  # the bristles carry no edge noise
-        rr = r + shift * w / 2 + side * (f * w / 2 + rough * p["rough"] * calm * f)
+        rr = r + shift * w / 2 + side * (frac * w / 2 + rough * p["rough"] * calm * frac)
         if at is not None:
-            rr = r + shift * w / 2 + at * f * w / 2
+            rr = r + shift * w / 2 + at * frac * w / 2
         return (C + rr * math.cos(th), C + rr * math.sin(th))
 
     polys = []
@@ -185,7 +185,7 @@ CREST = dict(r=86.5, drift=1.5, rough=0.6, n=70, split=0.68, fall_from=0.4, rele
              slits=[(0.5, 0.06, -0.006, 0.05), (0.05, 0.05, 0.004, 0.035), (-0.45, 0.06, 0.012, 0.075)])
 
 # At 16 and 32 px the circles and the dry streaks turn to mush: the favicon keeps a heavier,
-# solid enso and a larger dot.
+# solid ensō and a larger dot.
 FAVICON = dict(CREST, w=CREST["w"] * 1.45, r=86, rough=0.3, bristles=1, split=0.8, tail_spread=0,
                dry=0.25, n=40, long=[0], slits=[], dot_r=13)
 
@@ -195,6 +195,8 @@ FAVICON_STYLE = f"""<style>
 </style>"""
 
 if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("usage: python3 design/generate.py <output directory>")
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     def write(name, text):

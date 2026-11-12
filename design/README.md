@@ -16,5 +16,5 @@ python3 design/generate.py assets/brand   # taihei-framework-crest.svg, -on-dark
 design/render-icons.sh                    # favicon.ico, apple-touch-icon.png, avatar.png
 ```
 
-`render-icons.sh` needs Inkscape and ImageMagick 7. Like the rest of this site's design, the crest
+`render-icons.sh` needs Inkscape and ImageMagick 7 and runs from any directory. Like the rest of this site's design, the crest
 belongs to Innovenso BV (see `/legal/`).
