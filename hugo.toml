@@ -1,0 +1,25 @@
+# taihei.dev. Plain Hugo, no theme: layouts/ holds the page template, content/ the pages.
+baseURL = "https://taihei.dev/"
+locale = "en"
+title = "Taihei Framework"
+disableHugoGeneratorInject = true
+# The site publishes its pages and nothing else: no feeds, sitemap, taxonomies or robots.txt.
+disableKinds = ["rss", "sitemap", "taxonomy", "term", "robotstxt"]
+
+[params]
+  tagline = "Prosperity through clarity"
+  ogDescription = "Prosperity through clarity. Open-source Scala 3 libraries from Innovenso."
+
+# The fonts, brand files and stylesheet stay in assets/, where design/ writes the crest, and are
+# served at /assets/ as before. design/, the crest's source, keeps its URLs too.
+[[module.mounts]]
+  source = "assets"
+  target = "static/assets"
+[[module.mounts]]
+  source = "design"
+  target = "static/design"
+
+# The pages are HTML written in this repository, which Hugo refuses by default because it is
+# rendered as is. Allow that and no other content format.
+[security]
+  allowContent = ['^text/html$']

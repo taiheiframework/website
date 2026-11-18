@@ -1,0 +1,28 @@
+{{- /* The one page template: every content file holds only what goes inside main. */ -}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ .Description }}">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+{{- if .IsHome }}
+<meta property="og:title" content="{{ site.Title }}">
+<meta property="og:description" content="{{ site.Params.ogDescription }}">
+<meta property="og:image" content="{{ "assets/brand/avatar.png" | absURL }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{ partial "header.html" . }}
+<main id="main"{{ with .Params.docs }} class="docs"{{ end }}>
+{{ .Content }}</main>
+
+{{ partial "footer.html" . }}</body>
+</html>

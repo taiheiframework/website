@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/brand/taihei-framework-crest.svg" alt=""><span>Taihei Framework</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="{{ if not .IsHome }}/{{ end }}#libraries">Libraries</a></li>
+        <li><a href="{{ if not .IsHome }}/{{ end }}#story">The Edo peace</a></li>
+        <li><a href="/machiwari/"{{ if eq .RelPermalink "/machiwari/" }} aria-current="page"{{ end }}>Machiwari</a></li>
+        <li><a href="https://github.com/taiheiframework">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
