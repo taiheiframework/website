@@ -37,3 +37,29 @@ checking its SHA-256 against the value in the Makefile; nothing else is needed b
 version and run `make HUGO=hugo validate`: the version is checked either way. To move Hugo, change
 `HUGO_VERSION` and the checksums from that release's `checksums.txt`.
 
+## Deploy
+
+`.github/workflows/pages.yml` runs `make validate` on every push to `main` and every pull request,
+and on a push to `main` deploys `public/` to GitHub Pages. A pull request is never deployed. The
+workflow uses no secret: the deploy job has only `pages: write` and `id-token: write`, through the
+`github-pages` environment. Pages must be set to deploy from GitHub Actions
+(Settings, Pages, Source).
+
+## Serving through Bunny
+
+taihei.dev is meant to be served by a Bunny pull zone with GitHub Pages as its origin. The zone and
+the DNS are set by hand; nothing in this repository writes to Bunny, and the workflow does not
+purge its cache.
+
+- **Origin.** Origin URL `https://taiheiframework.github.io/website`, with "Forward host header"
+  off and origin certificate verification on. Pages serves the site there once the custom domain
+  is removed from the Pages settings; while a custom domain is set, Pages answers that URL with a
+  redirect to it. Before the DNS moves, check on the zone's `b-cdn.net` hostname that `/`,
+  `/tsuji/guide/`, `/assets/site.css` and a missing page answer as on taihei.dev, which shows the
+  zone keeps the `/website` path of the origin.
+- **Hostnames.** `taihei.dev`, and `www.taihei.dev` with an edge rule that redirects it to
+  `https://taihei.dev` with the same path.
+- **TLS.** A free certificate for each hostname, "Force SSL" on, TLS 1.2 or later.
+- **Cache.** Respect the origin's `Cache-Control` (Pages sends `max-age=600`), so a deploy is live
+  within ten minutes without a purge; ignore query strings; strip cookies. A missing page is
+  answered by Pages with `404.html` and status 404, which the zone passes on.
