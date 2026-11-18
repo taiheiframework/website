@@ -44,8 +44,9 @@ and on a push to `main`, or a run started by hand on `main`, deploys `public/` t
 pull request is never deployed. The
 workflow uses no secret: the deploy job has only `pages: write` and `id-token: write`, through the
 `github-pages` environment. Pages must be set to deploy from GitHub Actions
-(Settings, Pages, Source). The custom domain is a Pages setting too: a deploy from Actions does not
-read the `CNAME` file.
+(Settings, Pages, Source) before this workflow first reaches `main`; until then Pages publishes the
+repository root of `main`, which now holds the sources. The custom domain is a Pages setting too:
+a deploy from Actions reads no `CNAME` file.
 
 ## Serving through Bunny
 
@@ -71,4 +72,6 @@ The switch, in this order:
    is down: it still points at Pages, which no longer serves it.
 3. On the zone's `b-cdn.net` hostname, check that `/`, `/tsuji/guide/`, `/assets/site.css` and a
    missing page answer as before, which shows the zone keeps the `/website` path of the origin.
-4. Point `taihei.dev` and `www.taihei.dev` at the zone at once.
+4. Point `taihei.dev` and `www.taihei.dev` at the zone's `b-cdn.net` hostname at once: `www` with
+   a CNAME record, the apex `taihei.dev` with an ALIAS record or a flattened CNAME, since most DNS
+   hosts allow no CNAME at the apex, or by moving the domain to Bunny DNS.
