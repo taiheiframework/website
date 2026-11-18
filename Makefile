@@ -9,7 +9,7 @@ PLATFORM := $(shell uname -s | tr A-Z a-z)-$(subst aarch64,arm64,$(subst x86_64,
 HUGO_TAR := hugo_$(HUGO_VERSION)_$(PLATFORM).tar.gz
 TOOLS    := .tools/hugo-$(HUGO_VERSION)
 # On a platform without a pinned tarball (macOS), install Hugo $(HUGO_VERSION) and pass HUGO=hugo;
-# the version is checked either way.
+# the version is checked either way. Only the pinned download is a make target.
 HUGO     ?= $(TOOLS)/hugo
 
 .PHONY: build validate serve
@@ -17,12 +17,12 @@ HUGO     ?= $(TOOLS)/hugo
 validate: build
 	python3 -I scripts/check-links.py public
 
-build: $(HUGO)
+build: $(filter $(TOOLS)/hugo,$(HUGO))
 	@$(HUGO) version | grep -q '^hugo v$(subst .,\.,$(HUGO_VERSION))[-+ ]' \
 	  || { echo "Hugo $(HUGO_VERSION) is required, $(HUGO) is: $$($(HUGO) version)"; exit 1; }
 	$(HUGO) --gc --cleanDestinationDir --panicOnWarning --destination public
 
-serve: $(HUGO)
+serve: $(filter $(TOOLS)/hugo,$(HUGO))
 	$(HUGO) server
 
 $(TOOLS)/hugo:
