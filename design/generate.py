@@ -9,8 +9,9 @@ keeps the edges alive and the output reproducible.
 
     python3 design/generate.py assets/brand
 
-writes taihei-framework-crest.svg, taihei-framework-crest-on-dark.svg and favicon.svg into the
-given directory. design/render-icons.sh makes the raster icons from them.
+writes taihei-framework-crest.svg, -on-dark.svg and -mono.svg, favicon.svg, favicon-16.svg,
+apple-touch-icon.svg and avatar.svg into the given directory. design/render-icons.sh makes the
+raster icons from them.
 """
 import math, random, sys, os
 
@@ -149,13 +150,21 @@ def path_d(poly):
 CENTRES = [(100, 66), (129.445, 117), (70.555, 117)]
 
 
-def svg(p, ink, dot, size=200, circles=True, style=""):
+# A square icon shows the crest at three quarters of its side, on cream: the 200-unit crest sits
+# in a 266.67-unit view box with a cream square behind it.
+SQUARE_VIEW = "-33.33 -33.33 266.67 266.67"
+
+
+def svg(p, ink, dot, size=200, circles=True, style="", view="0 0 200 200", background=None):
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="{size}" height="{size}" role="img" aria-labelledby="title">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" width="{size}" height="{size}" role="img" aria-labelledby="title">',
         '<title id="title">Taihei Framework</title>',
     ]
     if style:
         parts.append(style)
+    if background:
+        x, y, w, h = view.split()
+        parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{background}"/>')
     d = "".join(path_d(q) for q in enso(p))
     parts.append(f'<path {ink} d="{d}"/>')
     if circles:
@@ -193,6 +202,12 @@ if __name__ == "__main__":
     def write(name, text):
         with open(os.path.join(out, name), "w") as fh:
             fh.write(text)
-    write("taihei-framework-crest.svg", svg(CREST, f'fill="{INK_LIGHT}"', f'fill="{DOT_LIGHT}"'))
+    light, dot_light = f'fill="{INK_LIGHT}"', f'fill="{DOT_LIGHT}"'
+    write("taihei-framework-crest.svg", svg(CREST, light, dot_light))
     write("taihei-framework-crest-on-dark.svg", svg(CREST, f'fill="{INK_DARK}"', f'fill="{DOT_DARK}"'))
+    write("taihei-framework-crest-mono.svg", svg(CREST, light, light))
     write("favicon.svg", svg(FAVICON, 'class="ink"', 'class="dot"', 32, circles=False, style=FAVICON_STYLE))
+    # where a favicon cannot follow the colour scheme: the light colours, fixed
+    write("favicon-16.svg", svg(FAVICON, light, dot_light, 16, circles=False))
+    write("apple-touch-icon.svg", svg(CREST, light, dot_light, 180, view=SQUARE_VIEW, background=INK_DARK))
+    write("avatar.svg", svg(CREST, light, dot_light, 512, view=SQUARE_VIEW, background=INK_DARK))

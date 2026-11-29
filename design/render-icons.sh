@@ -4,7 +4,6 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 brand=assets/brand
-cream='#F4E9D7'
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
@@ -14,16 +13,22 @@ png() {
     || { cat "$tmp/inkscape.log" >&2; exit 1; }
 }
 
-# favicon.ico: the favicon in its light colours at 16, 32 and 48 px, transparent
-sed 's/class="ink"/fill="#251A06"/; s/class="dot"/fill="#08888C"/' "$brand/favicon.svg" > "$tmp/favicon-light.svg"
+# favicon-16.png, favicon-32.png and favicon.ico (16, 32 and 48 px): the favicon in its light
+# colours, transparent
 for s in 16 32 48; do
-  png "$tmp/favicon-light.svg" "$tmp/favicon-$s.png" "$s"
+  png "$brand/favicon-16.svg" "$tmp/favicon-$s.png" "$s"
 done
+magick "$tmp/favicon-16.png" -depth 8 -strip "$brand/favicon-16.png"
+magick "$tmp/favicon-32.png" -depth 8 -strip "$brand/favicon-32.png"
 magick "$tmp/favicon-16.png" "$tmp/favicon-32.png" "$tmp/favicon-48.png" "$brand/favicon.ico"
 
-# apple-touch-icon.png (180 px) and avatar.png (512 px): the crest at three quarters of the
-# square, on cream
-png "$brand/taihei-framework-crest.svg" "$tmp/crest-136.png" 136
-magick -size 180x180 "xc:$cream" "$tmp/crest-136.png" -gravity center -composite -depth 8 -strip "$brand/apple-touch-icon.png"
-png "$brand/taihei-framework-crest.svg" "$tmp/crest-384.png" 384
-magick -size 512x512 "xc:$cream" "$tmp/crest-384.png" -gravity center -composite -depth 8 -strip "$brand/avatar.png"
+# taihei-framework-crest-1024.png: the crest on light, transparent
+png "$brand/taihei-framework-crest.svg" "$tmp/crest-1024.png" 1024
+magick "$tmp/crest-1024.png" -depth 8 -strip "$brand/taihei-framework-crest-1024.png"
+
+# apple-touch-icon.png (180 px) and avatar.png (512 px): the crest at three quarters of a cream
+# square, from their SVGs
+png "$brand/apple-touch-icon.svg" "$tmp/apple-touch-icon.png" 180
+magick "$tmp/apple-touch-icon.png" -depth 8 -strip "$brand/apple-touch-icon.png"
+png "$brand/avatar.svg" "$tmp/avatar.png" 512
+magick "$tmp/avatar.png" -depth 8 -strip "$brand/avatar.png"

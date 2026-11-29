@@ -11,10 +11,21 @@ disableKinds = ["rss", "sitemap", "taxonomy", "term", "robotstxt"]
   ogDescription = "Prosperity through clarity. Open-source Scala 3 libraries from Innovenso."
 
 # The fonts, brand files and stylesheet stay in assets/, where design/ writes the crest, and are
-# served at /assets/ as before. design/, the crest's source, keeps its URLs too.
+# served at /assets/ as before. design/, the crest's source, keeps its URLs too. design/ writes
+# every crest variant to assets/brand/ for the community repository to copy; the site serves only
+# the ones its pages use.
 [[module.mounts]]
   source = "assets"
   target = "static/assets"
+  files = [
+    "! brand/taihei-framework-crest-mono.svg",
+    "! brand/taihei-framework-crest-1024.png",
+    "! brand/favicon-16.svg",
+    "! brand/favicon-16.png",
+    "! brand/favicon-32.png",
+    "! brand/apple-touch-icon.svg",
+    "! brand/avatar.svg",
+  ]
 [[module.mounts]]
   source = "design"
   target = "static/design"
