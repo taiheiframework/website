@@ -17,6 +17,7 @@ import math, random, sys, os
 
 INK_LIGHT, DOT_LIGHT = "#251A06", "#08888C"
 INK_DARK, DOT_DARK = "#F4E9D7", "#6FBEC1"
+CREAM = INK_DARK  # the paper of the square icons, the same colour as the ink on dark
 C = 100.0
 
 def f(x):
@@ -209,5 +210,5 @@ if __name__ == "__main__":
     write("favicon.svg", svg(FAVICON, 'class="ink"', 'class="dot"', 32, circles=False, style=FAVICON_STYLE))
     # where a favicon cannot follow the colour scheme: the light colours, fixed
     write("favicon-16.svg", svg(FAVICON, light, dot_light, 16, circles=False))
-    write("apple-touch-icon.svg", svg(CREST, light, dot_light, 180, view=SQUARE_VIEW, background=INK_DARK))
-    write("avatar.svg", svg(CREST, light, dot_light, 512, view=SQUARE_VIEW, background=INK_DARK))
+    write("apple-touch-icon.svg", svg(CREST, light, dot_light, 180, view=SQUARE_VIEW, background=CREAM))
+    write("avatar.svg", svg(CREST, light, dot_light, 512, view=SQUARE_VIEW, background=CREAM))
