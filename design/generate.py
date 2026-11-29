@@ -1,3 +1,4 @@
+# Copyright Innovenso BV. All rights reserved: part of the Taihei brand, not licensed; see NOTICE.
 """Draws the Taihei Framework crest: three interlocking circles and a teal dot inside an open,
 brushed ensō.
 

@@ -80,8 +80,8 @@ The switch, in this order:
 Each part of this repository has its own licence; `NOTICE` says which part falls under which.
 
 - **Code**: the templates in `layouts/`, `assets/site.css`, the scripts in `scripts/` and
-  `design/` except `design/generate.py`, the `Makefile`, `hugo.toml`, the workflows and every other file not named below,
-  under the [Apache License 2.0](LICENSE).
+  `design/` except `design/generate.py`, the `Makefile`, `hugo.toml`, the workflows and every
+  other file not named below, under the [Apache License 2.0](LICENSE).
 - **Text**: the pages in `content/` and the prose of the Markdown files, under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Brand**: the name Taihei, the crest and the logo files in `assets/brand/`, and
