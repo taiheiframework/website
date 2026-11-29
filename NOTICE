@@ -8,7 +8,8 @@ Not every file in this repository is under the same licence:
 
 - The code (the Hugo templates in layouts/, the stylesheet assets/site.css,
   the scripts in scripts/ and design/, the Makefile, hugo.toml and the
-  workflows in .github/) is licensed under the Apache License 2.0, in LICENSE.
+  workflows in .github/), and every other file not named below, is licensed
+  under the Apache License 2.0, in LICENSE.
 
 - The text (the pages in content/ and the prose of the Markdown files) is
   licensed under the Creative Commons Attribution 4.0 International licence
