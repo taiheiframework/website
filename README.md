@@ -80,12 +80,13 @@ The switch, in this order:
 Each part of this repository has its own licence; `NOTICE` says which part falls under which.
 
 - **Code**: the templates in `layouts/`, `assets/site.css`, the scripts in `scripts/` and
-  `design/`, the `Makefile`, `hugo.toml`, the workflows and every other file not named below,
+  `design/` except `design/generate.py`, the `Makefile`, `hugo.toml`, the workflows and every other file not named below,
   under the [Apache License 2.0](LICENSE).
 - **Text**: the pages in `content/` and the prose of the Markdown files, under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **Brand**: the name Taihei, the crest and the logo files in `assets/brand/`, and the crest
-  `design/generate.py` draws, all rights reserved by Innovenso BV and covered by neither licence.
+- **Brand**: the name Taihei, the crest and the logo files in `assets/brand/`, and
+  `design/generate.py`, which holds the crest's geometry and draws it, all rights reserved by
+  Innovenso BV and covered by neither licence.
 - **Fonts**: Montserrat and Playfair Display in `assets/fonts/`, each under the SIL Open Font
   License 1.1, whose text is beside it.
 

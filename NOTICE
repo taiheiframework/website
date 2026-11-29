@@ -7,17 +7,18 @@ the Taihei Framework (https://taihei.dev).
 Not every file in this repository is under the same licence:
 
 - The code (the Hugo templates in layouts/, the stylesheet assets/site.css,
-  the scripts in scripts/ and design/, the Makefile, hugo.toml and the
-  workflows in .github/), and every other file not named below, is licensed
-  under the Apache License 2.0, in LICENSE.
+  the scripts in scripts/ and design/ except design/generate.py, the
+  Makefile, hugo.toml and the workflows in .github/), and every other file not
+  named below, is licensed under the Apache License 2.0, in LICENSE.
 
 - The text (the pages in content/ and the prose of the Markdown files) is
   licensed under the Creative Commons Attribution 4.0 International licence
   (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
 
 - The brand is not licensed: the name Taihei, the crest and the logo files in
-  assets/brand/, and the crest that design/generate.py draws, all rights
-  reserved by Innovenso BV. Neither licence above grants any right to them.
+  assets/brand/, and design/generate.py, which holds the crest's geometry and
+  draws it, all rights reserved by Innovenso BV. Neither licence above grants
+  any right to them.
 
 - The fonts in assets/fonts/ keep their own licence, the SIL Open Font
   License 1.1, whose text is beside them:
