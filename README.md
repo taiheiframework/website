@@ -1,8 +1,7 @@
 # taihei.dev
 
 The website of the Taihei Framework. A plain [Hugo](https://gohugo.io) site with no theme: no
-JavaScript, no cookies, and nothing loaded from other sites (the fonts are in `assets/fonts/`,
-under the SIL Open Font License).
+JavaScript, no cookies, and nothing loaded from other sites (the fonts are in `assets/fonts/`).
 
 - `/` the family, the story and the rules
 - `/tsuji/` Taihei Tsuji (`dev.taihei::taihei-tsuji`, from 5.0.0), with `/tsuji/guide/` and
@@ -75,3 +74,20 @@ The switch, in this order:
 4. Point `taihei.dev` and `www.taihei.dev` at the zone's `b-cdn.net` hostname at once: `www` with
    a CNAME record, the apex `taihei.dev` with an ALIAS record or a flattened CNAME, since most DNS
    hosts allow no CNAME at the apex, or by moving the domain to Bunny DNS.
+
+## Licence
+
+Each part of this repository has its own licence; `NOTICE` lists them file by file.
+
+- **Code**: the templates in `layouts/`, `assets/site.css`, the scripts in `scripts/` and
+  `design/`, the `Makefile`, `hugo.toml` and the workflows, under the
+  [Apache License 2.0](LICENSE).
+- **Text**: the pages in `content/` and the prose of the Markdown files, under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Brand**: the name Taihei, the crest and the logo files in `assets/brand/`, and the crest
+  `design/generate.py` draws, all rights reserved by Innovenso BV and covered by neither licence.
+- **Fonts**: Montserrat and Playfair Display in `assets/fonts/`, each under the SIL Open Font
+  License 1.1, whose text is beside it.
+
+Contributing, the security policy and the code of conduct are the organisation's, in
+[taiheiframework/.github](https://github.com/taiheiframework/.github).
