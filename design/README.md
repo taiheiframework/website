@@ -34,7 +34,7 @@ They write these files to `assets/brand/`:
 
 The site serves the crest on light and on dark, `favicon.svg`, `favicon.ico`,
 `apple-touch-icon.png` and `avatar.png`; `hugo.toml` keeps the other variants out of the build.
-They are there for the organisation's community repository, which copies `assets/brand/` as it is.
+They are there for use outside the site.
 
 `render-icons.sh` needs Inkscape and ImageMagick 7 and runs from any directory. Like the rest of
 this site's design, the crest and every file generated from it belong to Innovenso BV (see
