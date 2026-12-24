@@ -51,14 +51,17 @@ class Browser:
         self.session = self.call("Target.attachToTarget", targetId=target, flatten=True)["sessionId"]
         self.call("Page.enable")
 
+    def stopped(self):
+        self.log.seek(0)
+        said = self.log.read().decode(errors="replace")
+        sys.exit(f"{self.process.args[4]} stopped or gave no answer. It said:\n{said}")
+
     def read(self):
         while b"\0" not in self.buffer:
             ready, _, _ = select.select([self.answers], [], [], TIMEOUT)
             chunk = os.read(self.answers, 1 << 16) if ready else b""
             if not chunk:
-                self.log.seek(0)
-                said = self.log.read().decode(errors="replace")
-                sys.exit(f"{self.process.args[4]} stopped or gave no answer. It said:\n{said}")
+                self.stopped()
             self.buffer += chunk
         message, _, self.buffer = self.buffer.partition(b"\0")
         return json.loads(message)
@@ -69,7 +72,10 @@ class Browser:
         message = {"id": self.last, "method": method, "params": params}
         if self.session:
             message["sessionId"] = self.session
-        os.write(self.commands, json.dumps(message).encode() + b"\0")
+        try:
+            os.write(self.commands, json.dumps(message).encode() + b"\0")
+        except BrokenPipeError:
+            self.stopped()
         result = None
         while result is None or until:
             answer = self.read()

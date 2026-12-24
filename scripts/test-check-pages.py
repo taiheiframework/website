@@ -14,12 +14,16 @@ class CheckPages(unittest.TestCase):
             with open(executable, "w") as f:
                 f.write("#!/bin/sh\nsleep 0.2\necho 'no sandbox here' >&2\nexit 1\n")
             os.chmod(executable, 0o755)
-            browser = pages["Browser"](executable, folder)
-            try:
-                with self.assertRaisesRegex(SystemExit, "browser stopped or gave no answer(.|\n)*no sandbox here"):
-                    browser.attach()
-            finally:
-                browser.close()
+            for gone_before_the_first_command in (False, True):
+                with self.subTest(gone_before_the_first_command):
+                    browser = pages["Browser"](executable, folder)
+                    try:
+                        if gone_before_the_first_command:
+                            browser.process.wait()
+                        with self.assertRaisesRegex(SystemExit, "browser stopped or gave no answer(.|\n)*no sandbox here"):
+                            browser.attach()
+                    finally:
+                        browser.close()
 
 
 if __name__ == "__main__":
