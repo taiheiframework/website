@@ -26,13 +26,32 @@ JavaScript, no cookies, and nothing loaded from other sites (the fonts are in `a
 ## Build
 
 ```
-make validate         # build into public/ and check every internal link and #anchor
+make validate         # build into public/ and run every check below
+make golden           # take the pictures in pictures/ again
 make serve            # preview on http://localhost:1313
 ```
 
+`make validate` checks three things in the built site:
+
+- **Links** (`scripts/check-links.py`): every internal link and #anchor.
+- **Styles** (`scripts/check-styles.py`): in `assets/site.css` a color, a type size, a spacing or a
+  radius is a token of `:root`, and a page has no inline style.
+- **Pages** (`scripts/check-pages.py`): every page, opened in headless Chromium at 320, 768, 1024 and
+  1440 pixels wide, has no violation of WCAG 2.2 level A or AA that
+  [axe-core](https://github.com/dequelabs/axe-core) can see, and does not scroll sideways. Such a tool
+  sees only part of what the guidelines ask: the order of the focus, or whether a text makes sense,
+  stays a reader's work.
+
+`pictures/` holds each page at those four widths, a long page cut off at 4000 pixels. Run
+`make golden` when a change touches what a page looks like, look at the pictures, and commit them with
+the change. `make validate` does not compare them, since another browser or font draws the same page a
+little differently.
+
 The Makefile pins Hugo (`HUGO_VERSION`) and fetches that release from GitHub into `.tools/`,
-checking its SHA-256 against the value in the Makefile; nothing else is needed but `curl`,
-`python3` and `make`. On a platform without a pinned checksum (macOS), install the same Hugo
+checking its SHA-256 against the value in the Makefile. It fetches axe-core (`AXE_VERSION`) from Maven
+Central the same way; axe-core is under the Mozilla Public License 2.0, and is a tool of the check
+only, neither in this repository nor in the site. Nothing else is needed but `curl`, `python3` (3.10
+or later), `make` and Chromium or Google Chrome on the `PATH`. On a platform without a pinned checksum (macOS), install the same Hugo
 version and run `make HUGO=hugo validate`: the version is checked either way. To move Hugo, change
 `HUGO_VERSION` and the checksums from that release's `checksums.txt`.
 
@@ -84,6 +103,7 @@ Each part of this repository has its own licence; `NOTICE` says which part falls
   other file not named below, under the [Apache License 2.0](LICENSE).
 - **Text**: the pages in `content/` and the prose of the Markdown files, under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Pictures**: the pages in `pictures/` show that text and the brand, each under its own terms here.
 - **Brand**: the name Taihei, the crest and the logo files in `assets/brand/`, and
   `design/generate.py`, which holds the crest's geometry and draws it, all rights reserved by
   Innovenso BV and covered by neither licence.

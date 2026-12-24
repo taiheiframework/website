@@ -22,7 +22,8 @@
 
 {{ partial "header.html" . }}
 <main id="main"{{ with .Params.docs }} class="docs"{{ end }}>
-{{ .Content }}</main>
+{{- /* A code block scrolls sideways on a narrow screen, so the keyboard must reach it. */ -}}
+{{ replace .Content "<pre>" "<pre tabindex=\"0\">" | safeHTML }}</main>
 
 {{ partial "footer.html" . }}</body>
 </html>

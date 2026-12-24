@@ -9,12 +9,13 @@ repo is checked out next to the other Taihei repositories.
 
 ```bash
 make validate   # fetch the pinned Hugo into .tools/ (SHA-256 checked), build into public/,
-                # check every internal link and #anchor: what CI runs
+                # check links, styles and, in Chromium, every page at four widths: what CI runs
+make golden     # take the pictures in pictures/ again
 make build      # the build alone
 make serve      # preview on http://localhost:1313
 ```
 
-The build needs only `curl`, `python3` and `make`, and no credentials. On a platform without a
+`make validate` needs only `curl`, `python3`, `make` and Chromium, and no credentials. On a platform without a
 pinned Hugo checksum, install the same Hugo version and run `make HUGO=hugo validate`.
 
 ## Rules
@@ -24,6 +25,9 @@ pinned Hugo checksum, install the same Hugo version and run `make HUGO=hugo vali
   after the merge gate, and only through Jurgen's approval.
 - **The repository is public.** Nothing internal goes in a page, a commit or a file: no client
   names, internal URLs, hosts, page ids or credentials, and no private repository or host.
+- A color, a type size, a spacing or a radius in `assets/site.css` is a token of `:root`: use one that
+  is there before adding one. No inline styles in a page.
+- A change to what a page looks like comes with `make golden`: look at the pictures and commit them.
 - `public/`, `resources/`, `.tools/` and `reviews/` are build output or local notes and are
   gitignored; never stage them.
 - A change to the site that documents a library follows that library's released API; code samples

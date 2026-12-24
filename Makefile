@@ -12,10 +12,30 @@ TOOLS    := .tools/hugo-$(HUGO_VERSION)
 # the version is checked either way. Only the pinned download is a make target.
 HUGO     ?= $(TOOLS)/hugo
 
-.PHONY: build validate serve
+# The accessibility tool of the browser test, from Maven Central. It is under MPL 2.0: a tool of the
+# tests, never committed and never part of the site.
+AXE_VERSION := 4.14.0
+AXE_SHA256  := e1d1928ac54c649bb8ff7c476085ce7d0c3b1da4d71e17d0ede1fd92ab503bf8
+AXE         := .tools/axe-core-$(AXE_VERSION).jar
 
-validate: build
+.PHONY: build validate golden serve
+
+validate: build $(AXE)
 	python3 -I scripts/check-links.py public
+	python3 -I scripts/test-check-styles.py
+	python3 -I scripts/check-styles.py public
+	python3 -I scripts/check-pages.py public $(AXE)
+
+# Takes the tracked pictures of every page again.
+golden: build $(AXE)
+	python3 -I scripts/check-pages.py public $(AXE) pictures
+
+$(AXE):
+	mkdir -p .tools
+	curl -fsSL --proto '=https' -o $@.part \
+	  https://repo1.maven.org/maven2/org/webjars/npm/axe-core/$(AXE_VERSION)/axe-core-$(AXE_VERSION).jar
+	echo "$(AXE_SHA256)  $@.part" | sha256sum -c -
+	mv $@.part $@
 
 build: $(filter $(TOOLS)/hugo,$(HUGO))
 	@$(HUGO) version | grep -q '^hugo v$(subst .,\.,$(HUGO_VERSION))[-+ ]' \
