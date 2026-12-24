@@ -7,7 +7,7 @@ defined is used. A page has no style attribute and no style element.
 import os, re, sys
 from html.parser import HTMLParser
 
-COLOR = re.compile(r"(color|background|border|outline|fill|stroke|box-shadow|text-shadow|text-decoration)(-|$)")
+COLOR = re.compile(r"(color|.+-color|column-rule|background|border|outline|fill|stroke|box-shadow|text-shadow|text-decoration)(-|$)")
 SIZE = re.compile(r"(font|font-size|letter-spacing|word-spacing|(margin|padding)(-.+)?|(row-|column-)?gap|border(-.+)?-radius)$")
 # The words a color property may hold beside its tokens; a named color is not one of them.
 WORDS = {"none", "inherit", "transparent", "currentcolor", "solid", "collapse"}
@@ -28,7 +28,11 @@ def loose(prop, value):
 def check_css(css):
     css = re.sub(r"/\*.*?\*/", " ", css, flags=re.S)
     problems, defined = [], set()
-    # The innermost blocks: a rule inside @media is read like any other.
+    # Only the innermost blocks are read below, a rule inside @media like any other. A declaration
+    # beside a nested rule is in none of them, so it is refused instead of passed over.
+    before = [text for text in re.findall(r"([^{}]*)\{", css) if ";" in text]
+    after = [text for text in re.findall(r"\}([^{}]*)(?=\}|$)", css) if text.strip()]
+    problems += [f"{text.strip()} (not directly in a rule without nested rules)" for text in before + after]
     for selector, body in re.findall(r"([^{}]*)\{([^{}]*)\}", css):
         selector = selector.strip()
         for prop, value in re.findall(r"([\w-]+)\s*:\s*((?:\"[^\"]*\"|[^;\"])+)", body):

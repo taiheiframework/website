@@ -14,12 +14,17 @@ class CheckStyles(unittest.TestCase):
             "color: #fff", "color: red", "background: rgb(0 0 0)", "border: 1px solid tan",
             "font-size: 1rem", "font: 400 1rem/1.5 serif", "margin: 0 auto 2rem", "padding-block: 3px",
             "gap: 1em", "border-radius: 50%", "letter-spacing: .1em", "margin: -1rem",
+            "accent-color: red", "column-rule: 1px solid red",
         ):
             with self.subTest(declaration):
                 self.assertEqual(len(check_css("a { %s; }" % declaration)), 1)
 
     def test_reads_inside_a_media_query(self):
         self.assertEqual(len(check_css("@media print { a { color: #000 } }")), 1)
+
+    def test_refuses_a_declaration_beside_a_nested_rule(self):
+        self.assertEqual(len(check_css(".a { color: #f00; .b { margin: 0 } }")), 1)
+        self.assertEqual(len(check_css(".a { .b { margin: 0 } color: #f00; }")), 1)
 
     def test_allows_tokens_and_what_is_no_color_or_spacing(self):
         self.assertEqual(check_css("""

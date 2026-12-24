@@ -15,8 +15,9 @@ make build      # the build alone
 make serve      # preview on http://localhost:1313
 ```
 
-`make validate` needs only `curl`, `python3`, `make` and Chromium, and no credentials. On a platform without a
-pinned Hugo checksum, install the same Hugo version and run `make HUGO=hugo validate`.
+`make validate` needs only `curl`, `sha256sum`, `python3`, `make` and Chromium, and no credentials.
+On a platform without a pinned Hugo checksum, install the same Hugo version and run
+`make HUGO=hugo validate`.
 
 ## Rules
 

@@ -48,12 +48,13 @@ the change. `make validate` does not compare them, since another browser or font
 little differently.
 
 The Makefile pins Hugo (`HUGO_VERSION`) and fetches that release from GitHub into `.tools/`,
-checking its SHA-256 against the value in the Makefile. It fetches axe-core (`AXE_VERSION`) from Maven
-Central the same way; axe-core is under the Mozilla Public License 2.0, and is a tool of the check
-only, neither in this repository nor in the site. Nothing else is needed but `curl`, `python3` (3.10
-or later), `make` and Chromium or Google Chrome on the `PATH`. On a platform without a pinned checksum (macOS), install the same Hugo
-version and run `make HUGO=hugo validate`: the version is checked either way. To move Hugo, change
-`HUGO_VERSION` and the checksums from that release's `checksums.txt`.
+checking its SHA-256 against the value in the Makefile. It fetches axe-core (`AXE_VERSION`) from
+Maven Central the same way; axe-core is under the Mozilla Public License 2.0, and is a tool of the
+check only, neither in this repository nor in the site. Nothing else is needed but `curl`,
+`sha256sum`, `python3` (3.10 or later), `make` and Chromium or Google Chrome on the `PATH`.
+On a platform without a pinned checksum (macOS), install the same Hugo version and run
+`make HUGO=hugo validate`: the version is checked either way. To move Hugo, change `HUGO_VERSION`
+and the checksums from that release's `checksums.txt`.
 
 ## Deploy
 
