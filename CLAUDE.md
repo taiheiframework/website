@@ -9,7 +9,7 @@ repo is checked out next to the other Taihei repositories.
 
 ```bash
 make validate   # fetch the pinned Hugo into .tools/ (SHA-256 checked), build into public/,
-                # check links, styles and, in Chromium, every page at four widths: what CI runs
+                # check links, styles and, in Chromium, every page at four widths
 make golden     # take the pictures in pictures/ again
 make build      # the build alone
 make serve      # preview on http://localhost:1313
@@ -21,11 +21,13 @@ On a platform without a pinned Hugo checksum, install the same Hugo version and 
 
 ## Rules
 
-- **A push to `main` deploys the site.** `.github/workflows/pages.yml` runs `make validate` on
-  every push and pull request, and deploys `public/` to GitHub Pages on a push to `main`. Push only
-  after the merge gate, and only through Jurgen's approval.
-- **The repository is public.** Nothing internal goes in a page, a commit or a file: no client
-  names, internal URLs, hosts, page ids or credentials, and no private repository or host.
+- **A push to `main` does not deploy the site while GitHub CI is off** for the organisation.
+  `make validate` on the workstation is the only gate. When CI is on, `.github/workflows/pages.yml`
+  runs it on every push and pull request, and deploys `public/` to GitHub Pages on a push to `main`.
+  A developer pushes `main` after the merge gate.
+- **The repository is private, the site is public.** Nothing internal goes in a page, a commit or a
+  file: no client names, internal URLs, hosts, page ids or credentials, and no private repository or
+  host.
 - A color, a type size, a spacing or a radius in `assets/site.css` is a token of `:root`: use one that
   is there before adding one. No inline styles in a page.
 - A change to what a page looks like comes with `make golden`: look at the pictures and commit them.
