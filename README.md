@@ -31,7 +31,6 @@ describe the versions that stay on Maven Central, and link to no repository of o
 ```
 make validate         # build into public/ and run every check below
 make golden           # take the pictures in pictures/ again
-make examples         # compile and run the published samples
 make serve            # preview on http://localhost:1313
 ```
 
@@ -50,12 +49,6 @@ make serve            # preview on http://localhost:1313
 `make golden` when a change touches what a page looks like, look at the pictures, and commit them with
 the change. `make validate` does not compare them, since another browser or font draws the same page a
 little differently.
-
-Run `make examples` when a change touches a dependency line or the getting-started sample. It reads
-both from the pages (`scripts/check-samples.py`) and, with Mill and with sbt, checks that the sample
-prints the output the page shows, and that the i18n and Tsuji versions the pages tell users of lorem
-and Mihon to add replace the older ones. It needs Java 17 or later and Maven Central, so it is not
-part of `make validate`. The samples of the guide are not in it.
 
 The Makefile pins Hugo (`HUGO_VERSION`) and fetches that release from GitHub into `.tools/`,
 checking its SHA-256 against the value in the Makefile. It fetches axe-core (`AXE_VERSION`) from

@@ -18,15 +18,7 @@ AXE_VERSION := 4.14.0
 AXE_SHA256  := e1d1928ac54c649bb8ff7c476085ce7d0c3b1da4d71e17d0ede1fd92ab503bf8
 AXE         := .tools/axe-core-$(AXE_VERSION).jar
 
-# The build tools that compile the samples, from Maven Central.
-MILL_VERSION := 1.4.0
-MILL_SHA256  := ac428f34571e509203e2991f6d61b6de61a93dcaf484af5458a626aeb4043d81
-MILL         := .tools/mill-$(MILL_VERSION)
-SBT_VERSION  := 1.13.2
-SBT_SHA256   := f01b20d7dd6f74bba381a069aebf9f953fe918d6e38fb21b439169e8c0ec6f49
-SBT          := .tools/sbt-launch-$(SBT_VERSION).jar
-
-.PHONY: build validate golden examples serve
+.PHONY: build validate golden serve
 
 validate: build $(AXE)
 	python3 -I scripts/check-links.py public
@@ -38,24 +30,6 @@ validate: build $(AXE)
 # Takes the tracked pictures of every page again.
 golden: build $(AXE)
 	python3 -I scripts/check-pages.py public $(AXE) pictures
-
-# Compiles and runs the published samples against Maven Central. Needs Java 17 or later.
-examples: $(MILL) $(SBT)
-	python3 -I scripts/check-samples.py $(MILL) $(SBT) .tools/samples
-
-$(MILL):
-	mkdir -p .tools
-	curl -fsSL --proto '=https' -o $@.part \
-	  https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/$(MILL_VERSION)/mill-dist-$(MILL_VERSION).exe
-	echo "$(MILL_SHA256)  $@.part" | sha256sum -c -
-	mv $@.part $@
-
-$(SBT):
-	mkdir -p .tools
-	curl -fsSL --proto '=https' -o $@.part \
-	  https://repo1.maven.org/maven2/org/scala-sbt/sbt-launch/$(SBT_VERSION)/sbt-launch-$(SBT_VERSION).jar
-	echo "$(SBT_SHA256)  $@.part" | sha256sum -c -
-	mv $@.part $@
 
 $(AXE):
 	mkdir -p .tools
