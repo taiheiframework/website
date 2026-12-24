@@ -24,6 +24,7 @@ validate: build $(AXE)
 	python3 -I scripts/check-links.py public
 	python3 -I scripts/test-check-styles.py
 	python3 -I scripts/check-styles.py public
+	python3 -I scripts/test-check-pages.py
 	python3 -I scripts/check-pages.py public $(AXE)
 
 # Takes the tracked pictures of every page again.

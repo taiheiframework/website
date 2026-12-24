@@ -15,6 +15,7 @@ class CheckStyles(unittest.TestCase):
             "font-size: 1rem", "font: 400 1rem/1.5 serif", "margin: 0 auto 2rem", "padding-block: 3px",
             "gap: 1em", "border-radius: 50%", "letter-spacing: .1em", "margin: -1rem",
             "accent-color: red", "column-rule: 1px solid red",
+            "font-size: small", "font-size: XX-Large", "font: italic larger serif",
         ):
             with self.subTest(declaration):
                 self.assertEqual(len(check_css("a { %s; }" % declaration)), 1)

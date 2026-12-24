@@ -16,7 +16,7 @@ permissions: {}
 
 jobs:
   build:
-    name: Build and check links
+    name: Build and check
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -26,7 +26,8 @@ jobs:
         with:
           persist-credentials: false
 
-      # Fetches the pinned Hugo, checks its SHA-256, builds into public/ and checks the links.
+      # Fetches the pinned Hugo and axe-core, checks their SHA-256, builds into public/ and checks the
+      # links, the styles and, in the runner's own Chrome with its sandbox on, every page.
       - name: make validate
         run: make validate
 

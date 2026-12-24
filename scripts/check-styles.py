@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 
 COLOR = re.compile(r"(color|.+-color|column-rule|background|border|outline|fill|stroke|box-shadow|text-shadow|text-decoration)(-|$)")
 SIZE = re.compile(r"(font|font-size|letter-spacing|word-spacing|(margin|padding)(-.+)?|(row-|column-)?gap|border(-.+)?-radius)$")
+SIZE_WORDS = {"xx-small", "x-small", "small", "medium", "large", "x-large", "xx-large", "xxx-large", "smaller", "larger"}
 # The words a color property may hold beside its tokens; a named color is not one of them.
 WORDS = {"none", "inherit", "transparent", "currentcolor", "solid", "collapse"}
 
@@ -19,7 +20,8 @@ def loose(prop, value):
     if re.search(r"#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(", rest):
         return "a literal color"
     if SIZE.match(prop):
-        return "a literal size" if re.search(r"\d(%|[a-z])", rest) else None
+        literal = re.search(r"\d(%|[a-z])", rest) or SIZE_WORDS & set(re.findall(r"[\w-]+", rest))
+        return "a literal size" if literal else None
     if COLOR.match(prop) and set(re.findall(r"(?<![\w.-])[a-z][a-z-]*", rest)) - WORDS:
         return "a word that is no token"
     return None

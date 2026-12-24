@@ -9,7 +9,8 @@ Chromium is driven over its debugging pipe, so nothing but Python and the browse
 """
 import base64, functools, glob, http.server, json, os, select, shutil, subprocess, sys, tempfile, threading, zipfile
 
-BROWSERS = ("chromium", "chromium-browser", "google-chrome")
+# Chrome first: Ubuntu lets the installed Chrome start its sandbox, and may refuse an unpacked Chromium.
+BROWSERS = ("google-chrome", "chromium", "chromium-browser")
 WIDTHS = (320, 768, 1024, 1440)
 HEIGHT = 800
 MAX_PICTURE_HEIGHT = 4000  # CSS pixels: the guide is far longer, and repeats the same parts
@@ -35,11 +36,12 @@ class Browser:
     def __init__(self, executable, profile):
         read_commands, self.commands = os.pipe()
         self.answers, write_answers = os.pipe()
+        self.log = tempfile.TemporaryFile()  # shown only when the browser stops: it always complains a little
         self.process = subprocess.Popen(
             ["sh", "-c", f'exec "$@" 3<&{read_commands} 4>&{write_answers}', "sh", executable, "--headless",
              "--remote-debugging-pipe", f"--user-data-dir={profile}", "--no-first-run", "--hide-scrollbars",
              "--disable-background-networking", "about:blank"],
-            pass_fds=(read_commands, write_answers), stderr=subprocess.DEVNULL)
+            pass_fds=(read_commands, write_answers), stderr=self.log)
         os.close(read_commands)
         os.close(write_answers)
         self.buffer, self.last, self.session = b"", 0, None
@@ -54,7 +56,9 @@ class Browser:
             ready, _, _ = select.select([self.answers], [], [], TIMEOUT)
             chunk = os.read(self.answers, 1 << 16) if ready else b""
             if not chunk:
-                sys.exit("the browser stopped or gave no answer")
+                self.log.seek(0)
+                said = self.log.read().decode(errors="replace")
+                sys.exit(f"{self.process.args[4]} stopped or gave no answer. It said:\n{said}")
             self.buffer += chunk
         message, _, self.buffer = self.buffer.partition(b"\0")
         return json.loads(message)
@@ -97,6 +101,7 @@ class Browser:
     def close(self):
         self.process.kill()
         self.process.wait()
+        self.log.close()
 
 
 class Site(http.server.SimpleHTTPRequestHandler):
