@@ -256,7 +256,7 @@ de-CH: 26% of 12345 visitors on Samstag, 24. Oktober 2026; updated 24.10.26, 14:
       <li><code>style=percent</code> rounds to a whole percentage.</li>
       <li><code>style=currency</code> always formats US dollars: on the JVM in the US format (<code>$1,234.50</code>), in Scala.js in the reader's format (<code>US$ 1.234,50</code> in Dutch).</li>
       <li>On the JVM a <code>long</code> or <code>full</code> <code>timeStyle</code> on a value without a time zone formats as <code>medium</code>; Scala.js prints the runtime's zone instead.</li>
-      <li>Small differences between the JVM and the browser come from their locale data, such as the comma in <code>24-10-2026, 14:30</code> in Dutch in Scala.js.</li>
+      <li>Small differences between the JVM and the browser, or between two Java versions, come from their locale data, such as the comma in <code>24-10-2026, 14:30</code> in Dutch in Scala.js and on Java 25.</li>
     </ul>
   </div>
 </section>
@@ -358,7 +358,7 @@ Compile / run / fork := true
 <section class="section section-paper" id="json">
   <div class="wrap">
     <h2>Messages as JSON</h2>
-    <p>A <code>Message</code> travels as its key and its typed arguments, and by default its text in the source language. A number is a number, a date an ISO 8601 string, and a language its tag. The codecs are zio-json's.</p>
+    <p>A <code>Message</code> travels as its key and its typed arguments, and by default its text in the source language. A number is a number, a date an ISO 8601 string, and a language its tag. The codecs are zio-json's. This sample uses the <code>Orders</code> family of the <a href="/tsuji/">Overview</a>:</p>
 <pre><code>import zio.json.*
 
 given Catalogues = Catalogues(Seq(Orders))
@@ -427,7 +427,7 @@ shown.map(_.localize(Dutch)).mkString(" / ")             // Hallo Ada / Opgeslag
   <div class="wrap">
     <h2>Limits on untrusted input</h2>
     <p>Load catalogue files only from sources your application trusts, and bound the size of the message JSON you accept from outside.</p>
-    <p>A tenant or a client is not such a source: do not load a catalogue file they send. Text they write can be an argument of a message, or a <code>Text</code>: Tsuji shows it as it is and never reads it as a template.</p>
+    <p>A tenant or a client is not such a source: do not load a catalogue file they send. Text they write can be an argument of a message, or a <code>Text</code>: Tsuji shows it as it is and never reads it as a template. A 4.x message in JSON does carry its sender's own templates, held to the bounds below.</p>
     <p>Tsuji itself also bounds what it reads and what it produces, and refuses or falls back past a bound instead of running out of memory or time:</p>
     <ul>
       <li>A catalogue is at most 4M characters (a classpath file at most 16 MB, UTF-8 only), 100000 messages and 16 levels of JSON nesting; a template in it at most 64K characters. Entries past the template bound are left out and listed as problems.</li>
