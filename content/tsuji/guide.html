@@ -1,12 +1,12 @@
 ---
 title: "Tsuji guide"
-description: "The Taihei Tsuji 5.0.0 guide: languages and fallback, typed message families, catalogues, ICU MessageFormat 2.0, locale-aware formatting, CatalogueLoader, testing, the export tool, JSON, CoreMessages, legacy.Message and input limits."
+description: "The Taihei Tsuji 5 guide: languages and fallback, typed message families, catalogues, ICU MessageFormat 2.0, locale-aware formatting, CatalogueLoader, testing, the export tool, JSON, CoreMessages, legacy.Message and input limits."
 docs: true
 ---
 
 <section class="page-head">
   <div class="wrap">
-    <p class="eyebrow">Tsuji 5.0.0</p>
+    <p class="eyebrow">Tsuji 5</p>
     <h1>Guide</h1>
     <p>These pages describe Tsuji 5, whose last version on Maven Central is 5.0.4. Newer versions are not published openly. For now we work only on the family's private versions: the versions on Maven Central stay available as they are and receive no updates, not even security fixes.</p>
     <p class="lead">How to use Taihei Tsuji, feature by feature. Every sample on this page compiles against <code>dev.taihei::taihei-tsuji:5.0.4</code> from Maven Central, together with the definitions it uses from earlier sections and from the <a href="/tsuji/">Overview</a>, and the output shown is what it printed on Java 21. The one exception is the <code>Broken</code> family, which is there to show the compile errors it produces.</p>
@@ -250,7 +250,7 @@ for l &lt;- Seq(English, Dutch, French, Language("de-CH")) do println(s"${l.tag}
 nl: 26% of 12345 visitors on zaterdag 24 oktober 2026; updated 24-10-2026 14:30; opens at 09:00:00
 fr: 26 % of 12345 visitors on samedi 24 octobre 2026; updated 24/10/2026 14:30; opens at 09:00:00
 de-CH: 26% of 12345 visitors on Samstag, 24. Oktober 2026; updated 24.10.26, 14:30; opens at 09:00:00</code></pre>
-    <p>What to know about 5.0.0:</p>
+    <p>What to know about 5.0.4:</p>
     <ul>
       <li><code>:number</code> shows a whole number within the range of an <code>Int</code> as its digits, without grouping separators (<code>12345</code>), and any other number with two decimals in the reader's format (<code>12.345,68</code> in Dutch).</li>
       <li><code>style=percent</code> rounds to a whole percentage.</li>
