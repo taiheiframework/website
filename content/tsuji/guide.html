@@ -9,7 +9,7 @@ docs: true
     <p class="eyebrow">Tsuji 5.0.0</p>
     <h1>Guide</h1>
     <p>These pages describe Tsuji 5, whose last version on Maven Central is 5.0.4. Newer versions are not published openly. For now we work only on the family's private versions: the versions on Maven Central stay available as they are and receive no updates, not even security fixes.</p>
-    <p class="lead">How to use Taihei Tsuji, feature by feature. Every sample on this page compiles against <code>dev.taihei::taihei-tsuji:5.0.0</code> from Maven Central, together with the definitions it uses from earlier sections and from <a href="/tsuji/#getting-started">Getting started</a>, and the output shown is what it printed on the JVM. The one exception is the <code>Broken</code> family, which is there to show the compile errors it produces.</p>
+    <p class="lead">How to use Taihei Tsuji, feature by feature. Every sample on this page compiles against <code>dev.taihei::taihei-tsuji:5.0.4</code> from Maven Central, together with the definitions it uses from earlier sections and from the <a href="/tsuji/">Overview</a>, and the output shown is what it printed on Java 21. The one exception is the <code>Broken</code> family, which is there to show the compile errors it produces.</p>
     <nav class="subnav" aria-label="Tsuji">
       <ul>
         <li><a href="/tsuji/">Overview</a></li>
@@ -370,7 +370,7 @@ shipped.toJson(using Message.encoder(withText = false))
 // {"key":"order.shipped","args":{"count":3,"on":"2026-10-23"}}
 
 shipped.toJson.fromJson[Message].map(_.localize(Dutch))
-// Right(3 items shipped on 23 oktober 2026)
+// Right(3 artikels verzonden op 23 oktober 2026)
 """{"key":"order.refunded","args":{},"text":"Refund sent"}""".fromJson[Message].map(_.localize(Dutch))
 // Right(Refund sent)
 """{"key":"order.shipped","args":{"count":"three","on":"2026-10-23"}}""".fromJson[Message]
@@ -426,7 +426,9 @@ shown.map(_.localize(Dutch)).mkString(" / ")             // Hallo Ada / Opgeslag
 <section class="section" id="limits">
   <div class="wrap">
     <h2>Limits on untrusted input</h2>
-    <p>Catalogue files and JSON messages may come from outside your code: a translator, a tenant, a client. Tsuji bounds what it reads and what it produces, and refuses or falls back past a bound instead of running out of memory or time:</p>
+    <p>Load catalogue files only from sources your application trusts, and bound the size of the message JSON you accept from outside.</p>
+    <p>A tenant or a client is not such a source: do not load a catalogue file they send. Text they write can be an argument of a message, or a <code>Text</code>: Tsuji shows it as it is and never reads it as a template.</p>
+    <p>Tsuji itself also bounds what it reads and what it produces, and refuses or falls back past a bound instead of running out of memory or time:</p>
     <ul>
       <li>A catalogue is at most 4M characters (a classpath file at most 16 MB, UTF-8 only), 100000 messages and 16 levels of JSON nesting; a template in it at most 64K characters. Entries past the template bound are left out and listed as problems.</li>
       <li>A catalogue in which more than 16 keys share one hash code is refused. Real keys almost never share one, and a map of keys that do costs time out of proportion to its size. The same bound applies to the names in one object of the kept arguments of a message with an unknown key.</li>
