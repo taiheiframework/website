@@ -11,6 +11,7 @@ repo is checked out next to the other Taihei repositories.
 make validate   # fetch the pinned Hugo into .tools/ (SHA-256 checked), build into public/,
                 # check links, styles and, in Chromium, every page at four widths
 make golden     # take the pictures in pictures/ again
+make examples   # compile and run the published samples with Mill and sbt (Java, Maven Central)
 make build      # the build alone
 make serve      # preview on http://localhost:1313
 ```

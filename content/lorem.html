@@ -19,10 +19,13 @@ description: "taihei-lorem: fake data and Lorem Ipsum for Scala 3 on the JVM and
     <p>Scala 3.9 or later. On the JVM:</p>
 <pre><code>// Mill
 mvn"dev.taihei::taihei-lorem:4.0.3"
+mvn"dev.taihei::taihei-i18n:4.0.4"
 
 // sbt
-libraryDependencies += "dev.taihei" %% "taihei-lorem" % "4.0.3"</code></pre>
-    <p>On Scala.js, the same artifact with <code>::</code> in Mill and <code>%%%</code> in sbt. lorem brings <a href="/i18n/">taihei-i18n</a> along for its <code>Language</code>.</p>
+libraryDependencies += "dev.taihei" %% "taihei-lorem" % "4.0.3"
+libraryDependencies += "dev.taihei" %% "taihei-i18n" % "4.0.4"</code></pre>
+    <p>Add i18n 4.0.4 to your build yourself: this version brings an older one along, without the latest security fixes.</p>
+    <p>On Scala.js, the same artifacts with <code>::</code> in Mill and <code>%%%</code> in sbt. lorem brings <a href="/i18n/">taihei-i18n</a> along for its <code>Language</code>.</p>
     <p>lorem 4.0.0 and 4.0.1 pull in taihei-i18n 4.0.0, which is affected by GHSA-45w8-x6c8-w4hg (stack exhaustion when parsing a very long language tag). lorem 4.0.0 to 4.0.2 pull in a taihei-i18n affected by GHSA-6h29-v54g-8337 (unbounded memory and CPU when a <code>Message</code> read from untrusted JSON is decoded or formatted). lorem 4.0.3 depends on taihei-i18n 4.0.2, which fixes both.</p>
   </div>
 </section>

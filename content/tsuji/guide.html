@@ -433,7 +433,7 @@ shown.map(_.localize(Dutch)).mkString(" / ")             // Hallo Ada / Opgeslag
       <li>Messages nest at most 8 deep, a list argument holds at most 10000 elements, and the kept arguments of a message with an unknown key are at most 16 levels and 100000 values.</li>
       <li>JSON in a message or a text is at most 64 levels of arrays and objects deep. A number in a message, a text or a catalogue is at most 1100 characters long, with an exponent of at most 9 digits, leading zeros not counted. A <code>Json</code> tree you build and decode with <code>.as</code> is held to the same depth.</li>
       <li>A 4.x message brings at most 1000 templates and 1000 arguments, none of them longer than 64K characters.</li>
-      <li>One template formats to at most a million characters, and one message with its nested messages, list elements and fallbacks to at most four million; past that it shows its own template.</li>
+      <li>One template formats to at most a million characters, and one message with its nested messages, list elements and fallbacks to at most four million; past that it shows its own template. Since 5.0.4 the four million also pay for work that writes no text: each declaration, placeholder, selector, variant and key, and each number, date, time or language name formatted.</li>
       <li>On the JVM a registry remembers the latest 4096 languages without a file; narrow a language from a request to the ones you support.</li>
     </ul>
 <pre><code>val tooLong = " " * (4 * 1024 * 1024 + 1)
