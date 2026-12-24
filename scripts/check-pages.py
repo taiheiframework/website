@@ -43,6 +43,8 @@ class Browser:
         os.close(read_commands)
         os.close(write_answers)
         self.buffer, self.last, self.session = b"", 0, None
+
+    def attach(self):
         target = self.call("Target.createTarget", url="about:blank")["targetId"]
         self.session = self.call("Target.attachToTarget", targetId=target, flatten=True)["sessionId"]
         self.call("Page.enable")
@@ -148,6 +150,7 @@ def main(root, axe_jar, pictures=None):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         browser = Browser(executable, profile)
         try:
+            browser.attach()
             handler = functools.partial(Site, directory=root)
             with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
                 threading.Thread(target=server.serve_forever, daemon=True).start()
