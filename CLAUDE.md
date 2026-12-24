@@ -22,9 +22,9 @@ On a platform without a pinned Hugo checksum, install the same Hugo version and 
 ## Rules
 
 - **A push to `main` does not deploy the site while GitHub CI is off** for the organisation.
-  `make validate` on the workstation is the only gate. When CI is on, `.github/workflows/pages.yml`
-  runs it on every push and pull request, and deploys `public/` to GitHub Pages on a push to `main`.
-  A developer pushes `main` after the merge gate.
+  A developer pushes `main` after a green `make validate` on the workstation and the merge gate.
+  When CI is on, `.github/workflows/pages.yml` runs `make validate` on every push to `main` and
+  every pull request, and deploys `public/` to GitHub Pages on a push to `main`.
 - **The repository is private, the site is public.** Nothing internal goes in a page, a commit or a
   file: no client names, internal URLs, hosts, page ids or credentials, and no private repository or
   host.
