@@ -81,9 +81,10 @@ a { color: var(--link); text-underline-offset: 0.18em; }
 a:hover { color: var(--teal-text); }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: var(--radius-small); }
 
-h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--espresso); line-height: 1.15; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; color: var(--espresso); line-height: 1.15; }
 h2 { font-size: var(--size-h2); margin: 0 0 var(--space-4); }
 h3 { font-size: var(--size-h3); margin: 0 0 var(--space-2); }
+h4 { font-size: var(--size-lead); margin: 0; }
 p { margin: 0 0 var(--space-4); max-width: var(--prose); }
 
 [lang="ja"] { font-family: var(--ja); letter-spacing: var(--track-tight); }
@@ -148,6 +149,7 @@ pre code { background: none; border: 0; padding: 0; color: inherit; font-size: v
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-7) var(--space-10); align-items: start; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); margin-top: var(--space-7); }
+.cards + p { margin-top: var(--space-6); }
 .card { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius-large); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
 .section-paper .card { background: var(--cream); }
 .card p { margin: 0; }

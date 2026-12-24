@@ -8,13 +8,13 @@ docs: true
   <div class="wrap">
     <p class="eyebrow">Tsuji 5.0.0</p>
     <h1>Guide</h1>
+    <p>These pages describe Tsuji 5, whose last version on Maven Central is 5.0.2. Newer versions are not published openly.</p>
     <p class="lead">How to use Taihei Tsuji, feature by feature. Every sample on this page compiles against <code>dev.taihei::taihei-tsuji:5.0.0</code> from Maven Central, together with the definitions it uses from earlier sections and from <a href="/tsuji/#getting-started">Getting started</a>, and the output shown is what it printed on the JVM. The one exception is the <code>Broken</code> family, which is there to show the compile errors it produces.</p>
     <nav class="subnav" aria-label="Tsuji">
       <ul>
         <li><a href="/tsuji/">Overview</a></li>
         <li><a href="/tsuji/guide/" aria-current="page">Guide</a></li>
         <li><a href="/tsuji/migrating/">Migrating</a></li>
-        <li><a href="https://github.com/taiheiframework/tsuji">Source</a></li>
       </ul>
     </nav>
     <nav class="toc" aria-label="On this page">
@@ -396,7 +396,7 @@ CoreMessages.Validation.formatErrors(Map(
   "name"  -&gt; List(CoreMessages.Validation.stringShouldNotBeBlank),
 )).localize(Language.French)
 // Échec de validation: email (Doit être une adresse e-mail valide), name (ne doit pas être vide)</code></pre>
-    <p>In Scala.js the Dutch and French files reach the browser through the export, like your own; until they are loaded, these messages show in English. The full list of members is in the <a href="https://github.com/taiheiframework/tsuji/blob/v5.0.0/docs/skill/reference/coremessages.md">CoreMessages reference</a>.</p>
+    <p>In Scala.js the Dutch and French files reach the browser through the export, like your own; until they are loaded, these messages show in English.</p>
   </div>
 </section>
 
@@ -441,7 +441,7 @@ shown.map(_.localize(Dutch)).mkString(" / ")             // Hallo Ada / Opgeslag
 
 Catalogue.parse(colliding)   // Left(de: more than 16 keys of a catalogue share a hash code)
 Catalogue.parse(tooLong)     // Left(a catalogue is at most 4194304 characters)</code></pre>
-    <p>taihei-i18n 4.0.1 and earlier had no such bounds for <code>Message</code> JSON; see <a href="https://github.com/taiheiframework/tsuji/security/advisories/GHSA-6h29-v54g-8337">advisory GHSA-6h29-v54g-8337</a>. Taihei Tsuji 5.0.0 and 5.0.1 did not have the bounds on depth and numbers; see <a href="https://github.com/taiheiframework/tsuji/security/advisories/GHSA-pjj4-5gjj-j2p8">advisory GHSA-pjj4-5gjj-j2p8</a>. Report a security issue to <a href="mailto:security@taihei.dev">security@taihei.dev</a>, as the <a href="https://github.com/taiheiframework/.github/blob/main/SECURITY.md">security policy</a> describes.</p>
+    <p>taihei-i18n 4.0.1 and earlier had no such bounds for <code>Message</code> JSON; see advisory GHSA-6h29-v54g-8337. Taihei Tsuji 5.0.0 and 5.0.1 did not have the bounds on depth and numbers; see advisory GHSA-pjj4-5gjj-j2p8. Report a security issue to <a href="mailto:security@taihei.dev">security@taihei.dev</a>.</p>
   </div>
 </section>
 

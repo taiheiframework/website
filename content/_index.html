@@ -1,5 +1,5 @@
 ---
-description: "Open-source Scala 3 libraries for the JVM and Scala.js, from Innovenso. Built on clear rules, released to Maven Central under dev.taihei."
+description: "Scala 3 libraries for the JVM and Scala.js, made by Innovenso and built on clear rules."
 ---
 
 <section class="hero">
@@ -8,10 +8,10 @@ description: "Open-source Scala 3 libraries for the JVM and Scala.js, from Innov
     <div class="hero-text">
       <h1>Taihei Framework</h1>
       <p class="tagline"><em>Prosperity through clarity.</em> <span lang="ja">天下泰平</span></p>
-      <p class="lead">Open-source Scala 3 libraries for the JVM and Scala.js. Small, typed, and built on clear rules, so that what you build on them can grow without surprises.</p>
+      <p class="lead">Scala 3 libraries from Innovenso, for the JVM and Scala.js. Small, typed, and built on clear rules, so that what we build on them can grow without surprises.</p>
       <div class="actions">
-        <a class="button button-primary" href="#libraries">Explore the libraries</a>
-        <a class="button button-secondary" href="https://github.com/taiheiframework">On GitHub</a>
+        <a class="button button-primary" href="#libraries">See the libraries</a>
+        <a class="button button-secondary" href="mailto:hello@taihei.dev">Write to us</a>
       </div>
     </div>
   </div>
@@ -34,38 +34,40 @@ description: "Open-source Scala 3 libraries for the JVM and Scala.js, from Innov
   <div class="wrap">
     <p class="eyebrow">Libraries</p>
     <h2>The family</h2>
-    <p>Every library is published to Maven Central under <code>dev.taihei</code>, cross-built for the JVM and Scala.js where it makes sense, and builds from a fresh clone with nothing but Mill and a JDK.</p>
+    <p>The Taihei Framework is a private family of libraries, made and maintained by Innovenso. New versions are not published openly. Earlier versions of two libraries are on Maven Central and stay there.</p>
+    <h3>What the family covers</h3>
+    <ul class="principles">
+      <li><strong>Language and text</strong>Messages the compiler checks, translations, and numbers and dates as the reader's language writes them.</li>
+      <li><strong>Rules and records</strong>Validation with errors a person can read, and event sourcing on PostgreSQL.</li>
+      <li><strong>Web applications</strong>Servers, sign-in and permissions, forms and single-page applications.</li>
+      <li><strong>Documents and diagrams</strong>Reports, slide decks, spreadsheets, charts and architecture diagrams, made from code.</li>
+    </ul>
+    <h3>On Maven Central</h3>
     <div class="cards">
       <article class="card">
-        <h3><a href="/tsuji/">Tsuji</a></h3>
-        <p>Languages, typed message families, per-language catalogues, ICU MessageFormat 2.0 and locale-aware number and date formatting. JVM and Scala.js. Formerly taihei-i18n, whose <a href="/i18n/">4.x line</a> still receives security fixes.</p>
-        <p class="meta"><code>dev.taihei::taihei-tsuji</code> · <a class="status" href="https://central.sonatype.com/artifact/dev.taihei/taihei-tsuji_3">5.0.2 on Maven Central</a></p>
-        <p class="links"><a href="/tsuji/">Documentation</a><a href="/tsuji/guide/">Guide</a><a href="https://github.com/taiheiframework/tsuji">Source</a></p>
+        <h4>Tsuji</h4>
+        <p>Languages, typed messages, translations and formatting. The last version on Maven Central is 5.0.2. Before 5.0.0 it was called i18n; the last version under that name is 4.0.2.</p>
+        <p class="links"><a href="/tsuji/">Tsuji 5</a><a href="/i18n/">i18n 4</a></p>
       </article>
       <article class="card">
-        <h3><a href="/lorem/">lorem</a></h3>
-        <p>Fake data for tests, seed data and mock-ups: filler text, names, addresses, dates, files, ids and sample images. JVM and Scala.js.</p>
-        <p class="meta"><code>dev.taihei::taihei-lorem</code> · <a class="status" href="https://central.sonatype.com/artifact/dev.taihei/taihei-lorem_3">4.0.3 on Maven Central</a></p>
-        <p class="links"><a href="/lorem/">Documentation</a><a href="https://github.com/taiheiframework/lorem">Source</a></p>
-      </article>
-      <article class="card">
-        <h3>More to come</h3>
-        <p>The family grows one library at a time, each one released when it meets the same rules: typed, tested on every platform, and documented.</p>
-        <p class="links"><a href="https://github.com/taiheiframework">Follow on GitHub</a></p>
+        <h4>Mihon</h4>
+        <p>Fake data for tests, seed data and mock-ups. The last version on Maven Central is 5.0.0. Before 5.0.0 it was called lorem; the last version under that name is 4.0.3.</p>
+        <p class="links"><a href="https://central.sonatype.com/artifact/dev.taihei/taihei-mihon_3">Mihon 5.0.0 on Maven Central</a><a href="/lorem/">lorem 4</a></p>
       </article>
     </div>
+    <p>These versions are under the Apache License 2.0, and keep it.</p>
   </div>
 </section>
 
 <section class="section section-paper" id="principles">
   <div class="wrap">
     <p class="eyebrow">The rules</p>
-    <h2>What every library promises</h2>
+    <h2>What we hold every library to</h2>
     <ul class="principles">
-      <li><strong>Open</strong>Apache License 2.0. Anyone can clone, build and test without credentials or private repositories.</li>
-      <li><strong>Stable</strong>Semantic versioning, read strictly: a patch fixes, a minor adds, a major breaks, and a break comes with a migration guide.</li>
-      <li><strong>Current</strong>Compiled with Scala's long-term support release, so your build and ours move together.</li>
-      <li><strong>Verifiable</strong>Every release is signed by the Taihei Framework release key, so you can check that what you download is what we built. <a href="https://github.com/taiheiframework/.github/blob/main/SECURITY.md">How to verify</a></li>
+      <li><strong>Typed</strong>A concept has a type of its own, and an expected failure is a value the compiler makes you handle.</li>
+      <li><strong>Stable</strong>Semantic versioning, read strictly: a patch fixes, a minor adds, a major breaks. Every release is checked for binary compatibility against the one before it.</li>
+      <li><strong>Current</strong>Compiled with Scala's long-term support release.</li>
+      <li><strong>Tested</strong>On every platform the library runs on, and in full before every release.</li>
     </ul>
   </div>
 </section>
@@ -77,7 +79,7 @@ description: "Open-source Scala 3 libraries for the JVM and Scala.js, from Innov
       <h2>Machiwari <span lang="ja">町割</span></h2>
     </div>
     <div>
-      <p>Machiwari, the dividing of Edo into streets and plots, is Innovenso's enterprise architecture product. Model an architecture once, and draw its diagrams, registers and TOGAF dossier from that one model.</p>
+      <p>Machiwari, the dividing of Edo into streets and plots, is Innovenso's enterprise architecture product, now in development. Model an architecture once, and draw its diagrams, registers and TOGAF dossier from that one model.</p>
       <p><a href="/machiwari/">About Machiwari</a></p>
     </div>
   </div>

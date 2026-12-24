@@ -3,12 +3,15 @@
 The website of the Taihei Framework. A plain [Hugo](https://gohugo.io) site with no theme: no
 JavaScript, no cookies, and nothing loaded from other sites (the fonts are in `assets/fonts/`).
 
+This repository is private and the site is public. The libraries are private too: their pages here
+describe the versions that stay on Maven Central, and link to no repository of ours.
+
 - `/` the family, the story and the rules
-- `/tsuji/` Taihei Tsuji (`dev.taihei::taihei-tsuji`, from 5.0.0), with `/tsuji/guide/` and
-  `/tsuji/migrating/`. Every code sample on them is compiled against the release on Maven Central
+- `/tsuji/` Taihei Tsuji 5 (`dev.taihei::taihei-tsuji`, up to 5.0.2), with `/tsuji/guide/` and
+  `/tsuji/migrating/`. A code sample on them is compiled against the release on Maven Central
   before it is published.
-- `/i18n/` taihei-i18n, the 4.x line of Taihei Tsuji
-- `/lorem/` taihei-lorem
+- `/i18n/` taihei-i18n 4, the name of Taihei Tsuji before 5.0.0
+- `/lorem/` taihei-lorem 4, the name of Taihei Mihon before 5.0.0
 - `/machiwari/` Machiwari, the commercial product built on the framework
 - `/legal/` publisher, trademarks, licences and privacy
 
@@ -58,14 +61,16 @@ and the checksums from that release's `checksums.txt`.
 
 ## Deploy
 
-`.github/workflows/pages.yml` runs `make validate` on every push to `main` and every pull request,
-and on a push to `main`, or a run started by hand on `main`, deploys `public/` to GitHub Pages. A
-pull request is never deployed. The
-workflow uses no secret: the deploy job has only `pages: write` and `id-token: write`, through the
-`github-pages` environment. Pages must be set to deploy from GitHub Actions
-(Settings, Pages, Source) before this workflow first reaches `main`; until then Pages publishes the
-repository root of `main`, which now holds the sources. The custom domain is a Pages setting too:
-a deploy from Actions reads no `CNAME` file.
+GitHub Actions is off for the organisation, so a push to `main` puts nothing online: the site stays
+as it was last deployed until Actions is on for this repository. `make validate` on the workstation
+is the check until then.
+
+With Actions on, `.github/workflows/pages.yml` runs `make validate` on every push to `main` and
+every pull request, and on a push to `main`, or a run started by hand on `main`, deploys `public/`
+to GitHub Pages. A pull request is never deployed. The workflow uses no secret: the deploy job has
+only `pages: write` and `id-token: write`, through the `github-pages` environment. Pages must be
+set to deploy from GitHub Actions (Settings, Pages, Source). The custom domain is a Pages setting
+too: a deploy from Actions reads no `CNAME` file.
 
 ## Serving through Bunny
 
@@ -111,5 +116,4 @@ Each part of this repository has its own licence; `NOTICE` says which part falls
 - **Fonts**: Montserrat and Playfair Display in `assets/fonts/`, each under the SIL Open Font
   License 1.1, whose text is beside it.
 
-Contributing, the security policy and the code of conduct are the organisation's, in
-[taiheiframework/.github](https://github.com/taiheiframework/.github).
+Report a vulnerability privately to security@taihei.dev.

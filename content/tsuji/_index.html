@@ -8,6 +8,7 @@ docs: true
   <div class="wrap">
     <p class="eyebrow">Library</p>
     <h1>Tsuji <span lang="ja">通詞</span></h1>
+    <p>These pages describe Tsuji 5, whose last version on Maven Central is 5.0.2. Newer versions are not published openly.</p>
     <p class="lead">Taihei Tsuji is a type-safe internationalization library for Scala 3, on the JVM and Scala.js. You define the messages your application shows as typed message families, the compiler checks every template and its arguments, and translations come from per-language catalogues. Templates are ICU MessageFormat 2.0, and numbers, dates and plurals are formatted for the reader's language.</p>
     <p>It is for Scala 3 applications and libraries that show text to people in more than one language: a server that answers in the language of its client, a browser application built with Scala.js, or a library that ships its own translated messages. It solves the usual problem of messages kept as strings: an argument name with a typo, a date formatted as a number or a missing translation shows up only when a user sees it. With Tsuji the first two do not compile, a test finds the third, and showing a message never throws.</p>
     <p><code>dev.taihei::taihei-tsuji</code> · <a class="status" href="https://central.sonatype.com/artifact/dev.taihei/taihei-tsuji_3">5.0.2 on Maven Central</a> · Scala 3.9 or later · Apache License 2.0</p>
@@ -16,7 +17,6 @@ docs: true
         <li><a href="/tsuji/" aria-current="page">Overview</a></li>
         <li><a href="/tsuji/guide/">Guide</a></li>
         <li><a href="/tsuji/migrating/">Migrating</a></li>
-        <li><a href="https://github.com/taiheiframework/tsuji">Source</a></li>
       </ul>
     </nav>
   </div>
@@ -68,7 +68,7 @@ shipped.localize(Language("de"))   // 3 items shipped on 23. Oktober 2026</code>
   <div class="wrap">
     <h2>Install</h2>
     <p>Taihei Tsuji needs Scala 3.9 or later, and on the JVM Java 17 or later (since 5.0.1). It is published for the JVM (<code>taihei-tsuji_3</code>) and for Scala.js (<code>taihei-tsuji_sjs1_3</code>); the two have the same API.</p>
-    <p>5.0.2 is a security release. If you use 5.0.0 or 5.0.1, upgrade: see the <a href="https://github.com/taiheiframework/tsuji/security/advisories/GHSA-pjj4-5gjj-j2p8">security advisory</a>.</p>
+    <p>5.0.2 is a security release. If you use 5.0.0 or 5.0.1, upgrade: see security advisory GHSA-pjj4-5gjj-j2p8.</p>
 <pre><code>// Mill
 mvn"dev.taihei::taihei-tsuji:5.0.2"          // JVM
 mvn"dev.taihei::taihei-tsuji::5.0.2"         // Scala.js
@@ -155,8 +155,8 @@ List()</code></pre>
         <p>From taihei-i18n 4.x, step by step, with the bridge that lets 4.x messages and the new ones live side by side. Also from edo-i18n and genius-i18n.</p>
       </article>
       <article class="card">
-        <h3><a href="https://github.com/taiheiframework/tsuji">Source</a></h3>
-        <p>The code, the issues, the release notes and the security advisories, on GitHub. The 4.x line, <a href="/i18n/">taihei-i18n</a>, receives security fixes for 12 months after the release of 5.0.0.</p>
+        <h3><a href="/i18n/">taihei-i18n 4.x</a></h3>
+        <p>The 4.x line, taihei-i18n, receives security fixes for 12 months after the release of 5.0.0.</p>
       </article>
     </div>
   </div>

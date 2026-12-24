@@ -8,7 +8,7 @@ disableKinds = ["rss", "sitemap", "taxonomy", "term", "robotstxt"]
 
 [params]
   tagline = "Prosperity through clarity"
-  ogDescription = "Prosperity through clarity. Open-source Scala 3 libraries from Innovenso."
+  ogDescription = "Prosperity through clarity. Scala 3 libraries from Innovenso."
 
 # The fonts, brand files and stylesheet stay in assets/, where design/ writes the crest, and are
 # served at /assets/ as before. design/, the crest's source, keeps its URLs too. design/ writes
