@@ -34,9 +34,10 @@ make golden           # take the pictures in pictures/ again
 make serve            # preview on http://localhost:1313
 ```
 
-`make validate` checks three things in the built site:
+`make validate` checks four things in the built site:
 
 - **Links** (`scripts/check-links.py`): every internal link and #anchor.
+- **Names** (a line in the `Makefile`): no file holds the name TOGAF, a trademark of The Open Group.
 - **Styles** (`scripts/check-styles.py`): in `assets/site.css` a color, a type size, a spacing or a
   radius is a token of `:root`, and a page has no inline style.
 - **Pages** (`scripts/check-pages.py`): every page, opened in headless Chromium at 320, 768, 1024 and

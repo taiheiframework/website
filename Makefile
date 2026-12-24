@@ -22,6 +22,7 @@ AXE         := .tools/axe-core-$(AXE_VERSION).jar
 
 validate: build $(AXE)
 	python3 -I scripts/check-links.py public
+	! grep -rli togaf public
 	python3 -I scripts/test-check-styles.py
 	python3 -I scripts/check-styles.py public
 	python3 -I scripts/test-check-pages.py
