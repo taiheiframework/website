@@ -7,7 +7,7 @@ This repository is private and the site is public. The libraries are private too
 describe the versions that stay on Maven Central, and link to no repository of ours.
 
 - `/` the family, the story and the rules
-- `/tsuji/` Taihei Tsuji 5 (`dev.taihei::taihei-tsuji`, up to 5.0.2), with `/tsuji/guide/` and
+- `/tsuji/` Taihei Tsuji 5 (`dev.taihei::taihei-tsuji`, up to 5.0.4), with `/tsuji/guide/` and
   `/tsuji/migrating/`. A code sample on them is compiled against the release on Maven Central
   before it is published.
 - `/i18n/` taihei-i18n 4, the name of Taihei Tsuji before 5.0.0

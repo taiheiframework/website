@@ -8,7 +8,7 @@ docs: true
   <div class="wrap">
     <p class="eyebrow">Tsuji 5.0.0</p>
     <h1>Migrating</h1>
-    <p>These pages describe Tsuji 5, whose last version on Maven Central is 5.0.2. Newer versions are not published openly. For now we work only on the family's private versions: the versions on Maven Central stay available as they are and receive no updates, not even security fixes.</p>
+    <p>These pages describe Tsuji 5, whose last version on Maven Central is 5.0.4. Newer versions are not published openly. For now we work only on the family's private versions: the versions on Maven Central stay available as they are and receive no updates, not even security fixes.</p>
     <p class="lead">Taihei Tsuji 5.0.0 is the successor of <code>dev.taihei::taihei-i18n</code> 4.x under a new name, and a major release. Moving to it is a change of coordinates and imports first, and then a move to typed message families, one family at a time.</p>
     <nav class="subnav" aria-label="Tsuji">
       <ul>
@@ -38,7 +38,7 @@ docs: true
 <section class="section section-paper" id="step-1">
   <div class="wrap">
     <h2>Step 1: coordinates and imports</h2>
-    <p>Change the dependency to <code>dev.taihei::taihei-tsuji:5.0.2</code>, then replace the package in every Scala file:</p>
+    <p>Change the dependency to <code>dev.taihei::taihei-tsuji:5.0.4</code>, then replace the package in every Scala file:</p>
 <pre><code># every import of dev.taihei.i18n becomes dev.taihei.tsuji
 grep -rlZ 'dev\.taihei\.i18n' --include='*.scala' . | xargs -0 perl -pi -e 's/dev\.taihei\.i18n/dev.taihei.tsuji/g'</code></pre>
     <p>Where 4.x messages are built, import the legacy <code>Message</code> explicitly. An explicit import wins over the wildcard's new <code>Message</code>. A 4.x file:</p>
@@ -122,7 +122,7 @@ Account.hello(name = "Ada").localize(Dutch)  // Hallo Ada</code></pre>
   <div class="wrap">
     <h2>Coming from edo-i18n or genius-i18n</h2>
     <p>taihei-i18n 4.x has the API of <code>com.edoframework::edo-i18n:3.0.0</code> under its new name, with the package <code>dev.taihei.i18n</code> where it was <code>com.edoframework.i18n</code>. Coming from <code>fish.genius::genius-i18n:2.0.0</code>, the package was <code>genius.i18n</code>. Move to the newest taihei-i18n 4.0.x first, then to the newest Taihei Tsuji 5.0.x as above. Since 3.0.0 the library needs Scala 3.9 or later, uses zio-json 1.1 instead of 0.9, and is licensed under the Apache License 2.0; releases up to 2.0.0 stay under the MIT License.</p>
-    <p>Do not stay on 2.0.0, 3.0.0 or 4.0.0: parsing a long language tag can overflow the stack in them (advisory GHSA-45w8-x6c8-w4hg). Do not stay on 4.0.1 either: decoding or formatting a <code>Message</code> read from untrusted JSON can use unbounded memory and CPU in it and every earlier release (advisory GHSA-6h29-v54g-8337). taihei-i18n 4.0.2 has both fixes.</p>
+    <p>Do not stay on 2.0.0, 3.0.0 or 4.0.0: parsing a long language tag can overflow the stack in them (advisory GHSA-45w8-x6c8-w4hg). Do not stay on 4.0.1 either: decoding or formatting a <code>Message</code> read from untrusted JSON can use unbounded memory and CPU in it and every earlier release (advisory GHSA-6h29-v54g-8337). taihei-i18n 4.0.2 has both fixes; 4.0.3 and 4.0.4 are security releases too, so take 4.0.4.</p>
   </div>
 </section>
 
