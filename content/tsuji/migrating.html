@@ -29,7 +29,7 @@ docs: true
       <li>A library ships its catalogue files under <code>META-INF/taihei-tsuji/</code>.</li>
       <li>The 4.x <code>Message</code>, which carried every translation, is replaced by typed message families. The 4.x type stays, unchanged and deprecated, as <code>dev.taihei.tsuji.legacy.Message</code> until 6.0.0.</li>
     </ul>
-    <p>The JSON of a message does not change, and neither do the keys of <code>CoreMessages</code>, so a taihei-i18n 4.x peer and a Taihei Tsuji 5 peer still exchange messages.</p>
+    <p>The keys of <code>CoreMessages</code> do not change. Taihei Tsuji 5 reads the JSON of taihei-i18n 4.x messages, but a 4.x reader cannot read the new messages of a 5.x writer, only its legacy messages. Upgrade the readers first: see <a href="/tsuji/migrating/#json">JSON during a rollout</a>.</p>
     <p>There is no taihei-i18n 5.0.0 and no relocation from the old coordinates. The two lines are different artifacts in different packages, so they can share a classpath: a library built against taihei-i18n 4.x keeps working beside Taihei Tsuji 5 with its own taihei-i18n jar. Its <code>dev.taihei.i18n.Language</code> and the <code>dev.taihei.tsuji.Language</code> of 5.x are different types, and cannot be passed for each other.</p>
     <p>The 4.x line keeps its name and receives no updates for now, not even security fixes: see <a href="/i18n/">taihei-i18n 4.x</a>.</p>
   </div>
