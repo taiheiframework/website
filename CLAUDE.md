@@ -9,7 +9,7 @@ repo is checked out next to the other Taihei repositories.
 
 ```bash
 make validate   # fetch the pinned Hugo into .tools/ (SHA-256 checked), build into public/,
-                # check links, styles and, in Chromium, every page at four widths
+                # check links, names, styles and, in Chromium, every page at four widths
 make golden     # take the pictures in pictures/ again
 make build      # the build alone
 make serve      # preview on http://localhost:1313
