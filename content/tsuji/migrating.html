@@ -8,7 +8,7 @@ docs: true
   <div class="wrap">
     <p class="eyebrow">Tsuji 5.0.0</p>
     <h1>Migrating</h1>
-    <p>These pages describe Tsuji 5, whose last version on Maven Central is 5.0.2. Newer versions are not published openly.</p>
+    <p>These pages describe Tsuji 5, whose last version on Maven Central is 5.0.2. Newer versions are not published openly. For now, the versions on Maven Central stay available as they are and receive no updates, not even security fixes.</p>
     <p class="lead">Taihei Tsuji 5.0.0 is the successor of <code>dev.taihei::taihei-i18n</code> 4.x under a new name, and a major release. Moving to it is a change of coordinates and imports first, and then a move to typed message families, one family at a time.</p>
     <nav class="subnav" aria-label="Tsuji">
       <ul>
@@ -31,7 +31,7 @@ docs: true
     </ul>
     <p>The JSON of a message does not change, and neither do the keys of <code>CoreMessages</code>, so a taihei-i18n 4.x peer and a Taihei Tsuji 5 peer still exchange messages.</p>
     <p>There is no taihei-i18n 5.0.0 and no relocation from the old coordinates. The two lines are different artifacts in different packages, so they can share a classpath: a library built against taihei-i18n 4.x keeps working beside Taihei Tsuji 5 with its own taihei-i18n jar. Its <code>dev.taihei.i18n.Language</code> and the <code>dev.taihei.tsuji.Language</code> of 5.x are different types, and cannot be passed for each other.</p>
-    <p>The 4.x line keeps its name and receives security fixes for 12 months after the release of Taihei Tsuji 5.0.0: see <a href="/i18n/">taihei-i18n 4.x</a>.</p>
+    <p>The 4.x line keeps its name and receives no updates for now, not even security fixes: see <a href="/i18n/">taihei-i18n 4.x</a>.</p>
   </div>
 </section>
 
